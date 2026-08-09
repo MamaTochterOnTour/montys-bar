@@ -642,46 +642,59 @@ export const drinkCategories = [
   groups: [
     {
       title: "Scotch Whisky",
+      volume: "4 cl",
       items: [
         {
           name: "Johnnie Walker Black Label",
+          price: "7,50 €",
         },
         {
           name: "Chivas Regal 12 Years",
+          price: "7,50 €",
         },
         {
           name: "Ballantine’s Finest",
+          price: "5,50 €",
         },
         {
           name: "Glenfiddich 12 Years",
+          price: "8,50 €",
         },
       ],
     },
     {
       title: "Bourbon & Tennessee Whiskey",
+      volume: "4 cl",
       items: [
         {
           name: "Jack Daniel’s Old No. 7",
+          price: "6,20 €",
         },
         {
           name: "Jim Beam White Label",
+          price: "5,90 €",
         },
         {
           name: "Maker’s Mark",
+          price: "6,90 €",
         },
       ],
     },
     {
       title: "Irish Whiskey",
+      volume: "4 cl",
       items: [
         {
           name: "Jameson Irish Whiskey",
+          price: "5,90 €",
         },
         {
           name: "Bushmills Original",
+          price: "5,90 €",
         },
         {
           name: "Redbreast 12 Years",
+          price: "10,50 €",
         },
       ],
     },
