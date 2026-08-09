@@ -52,12 +52,12 @@ const categoryLinks = [
     id: "schnitzel",
   },
   {
-    label: "Pulled Pork",
-    id: "pulled-pork",
+    label: "Club Sandwiches",
+    id: "club-sandwiches",
   },
   {
-    label: "Pub Snacks",
-    id: "pub-snacks",
+    label: "Pulled Pork",
+    id: "pulled-pork",
   },
   {
     label: "Salate",
@@ -68,12 +68,12 @@ const categoryLinks = [
     id: "loaded-fries",
   },
   {
-    label: "Beilagen",
-    id: "extra-beilagen",
+    label: "Pub Snacks",
+    id: "pub-snacks",
   },
   {
-    label: "Club Sandwiches",
-    id: "club-sandwiches",
+    label: "Beilagen",
+    id: "extra-beilagen",
   },
   {
     label: "Spare Ribs",
