@@ -199,7 +199,7 @@ function Footer() {
     <dl>
       <div>
         <dt>Montag</dt>
-        <dd>17:00–00:00 Uhr</dd>
+        <dd>17:00–22:30 Uhr</dd>
       </div>
 
       <div>
@@ -238,7 +238,7 @@ function Footer() {
 
       <p>
         Montag, Dienstag, Donnerstag und Sonntag
-        <span>bis 23:00 Uhr</span>
+       <span>bis 22:00 Uhr</span>
       </p>
 
       <p>

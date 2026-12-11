@@ -53,13 +53,13 @@ const MAP_EMBED_URL =
 const openingHours = [
   {
     day: "Montag",
-    pub: "17:00–00:00 Uhr",
-    kitchen: "bis 23:00 Uhr",
+    pub: "17:00–22:30 Uhr",
+    kitchen: "bis 22:00 Uhr",
   },
   {
     day: "Dienstag",
-    pub: "17:00–00:00 Uhr",
-    kitchen: "bis 23:00 Uhr",
+    pub: "17:00–22:30 Uhr",
+    kitchen: "bis 22:00 Uhr",
   },
   {
     day: "Mittwoch",
@@ -68,8 +68,8 @@ const openingHours = [
   },
   {
     day: "Donnerstag",
-    pub: "17:00–00:00 Uhr",
-    kitchen: "bis 23:00 Uhr",
+    pub: "17:00–22:30 Uhr",
+    kitchen: "bis 22:00 Uhr",
   },
   {
     day: "Freitag",
@@ -83,8 +83,8 @@ const openingHours = [
   },
   {
     day: "Sonntag",
-    pub: "17:00–00:00 Uhr",
-    kitchen: "bis 23:00 Uhr",
+    pub: "17:00–22:30 Uhr",
+    kitchen: "bis 22:00 Uhr",
   },
 ];
 

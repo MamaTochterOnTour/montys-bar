@@ -36,66 +36,66 @@ export const drinkCategories = [
         items: [
           {
             name: "Wasser still",
-            prices: ["2,90 €", "4,00 €"],
+            prices: ["2,90 €", "3,90 €"],
           },
           {
             name: "Wasser spritzig",
-            prices: ["2,90 €", "4,00 €"],
+            prices: ["2,90 €", "3,90 €"],
           },
         ],
       },
       {
-  title: "Softdrinks",
-  columns: ["0,3 l", "0,5 l"],
-  items: [
-    {
-      name: "Cola",
-      prices: ["3,50 €", "4,30 €"],
-    },
-    {
-      name: "Cola Zero",
-      prices: ["3,50 €", "4,30 €"],
-    },
-    {
-      name: "Cola-Mix",
-      prices: ["3,50 €", "4,30 €"],
-    },
-    {
-      name: "Orangenlimonade",
-      prices: ["3,50 €", "4,30 €"],
-    },
-    {
-      name: "Zitronenlimonade",
-      prices: ["3,50 €", "4,30 €"],
-    },
-  ],
-},
+        title: "Softdrinks",
+        columns: ["0,3 l", "0,5 l"],
+        items: [
+          {
+            name: "Cola",
+            prices: ["3,50 €", "4,30 €"],
+          },
+          {
+            name: "Cola Zero",
+            prices: ["3,50 €", "4,30 €"],
+          },
+          {
+            name: "Cola-Mix",
+            prices: ["3,50 €", "4,30 €"],
+          },
+          {
+            name: "Orangenlimonade",
+            prices: ["3,50 €", "4,30 €"],
+          },
+          {
+            name: "Zitronenlimonade",
+            prices: ["3,50 €", "4,30 €"],
+          },
+        ],
+      },
       {
-  title: "Säfte",
-  columns: ["0,3 l", "0,5 l"],
-  items: [
-    {
-      name: "Apfel trüb",
-      prices: ["3,80 €", "4,80 €"],
-    },
-    {
-      name: "Orange",
-      prices: ["3,80 €", "4,80 €"],
-    },
-    {
-      name: "Johannisbeere",
-      prices: ["3,80 €", "4,80 €"],
-    },
-    {
-      name: "Maracuja",
-      prices: ["3,80 €", "4,80 €"],
-    },
-    {
-      name: "Saftschorle",
-      prices: ["3,50 €", "4,50 €"],
-    },
-  ],
-},
+        title: "Säfte",
+        columns: ["0,3 l", "0,5 l"],
+        items: [
+          {
+            name: "Apfel trüb",
+            prices: ["3,80 €", "4,80 €"],
+          },
+          {
+            name: "Orange",
+            prices: ["3,80 €", "4,80 €"],
+          },
+          {
+            name: "Johannisbeere",
+            prices: ["3,80 €", "4,80 €"],
+          },
+          {
+            name: "Maracuja",
+            prices: ["3,80 €", "4,80 €"],
+          },
+          {
+            name: "Saftschorle",
+            prices: ["3,50 €", "4,50 €"],
+          },
+        ],
+      },
       {
         title: "Trade Island Eistee",
         volume: "0,33 l Flasche",
@@ -283,22 +283,14 @@ export const drinkCategories = [
             description:
               "Aperol, Soda, Secco und Orange",
             price: "6,90 €",
-            secondaryPrice:
-              "Alkoholfrei 5,90 €",
+            secondaryPrice: "Alkoholfrei 5,90 €",
           },
           {
             name: "Lillet Wildberry",
             description:
               "Lillet Blanc, Wildberry und gemischte Beeren",
             price: "6,90 €",
-            secondaryPrice:
-              "Alkoholfrei 5,90 €",
-          },
-          {
-            name: "Limoncello Spritz",
-            description:
-              "Limoncello, Secco, Soda, Minze und Zitrone",
-            price: "6,90 €",
+            secondaryPrice: "Alkoholfrei 5,90 €",
           },
           {
             name: "Sarti Spritz",
@@ -308,6 +300,8 @@ export const drinkCategories = [
           },
           {
             name: "Monty’s Spritz",
+            description:
+              "Lillet Blanc, Sprite, Effect Coconut Blueberry, Blue Curaçao und Glitter",
             price: "6,90 €",
           },
         ],
@@ -343,13 +337,13 @@ export const drinkCategories = [
         volume: "0,2 l",
         items: [
           {
-            name: "Hammel & Cie Blaue Stunde",
+            name: "Weingut am Stein",
             description: "Sauvignon Blanc",
             price: "6,90 €",
           },
           {
-            name: "Zur Schwane",
-            description: "Silvaner",
+            name: "Juliusspital",
+            description: "Silvaner trocken",
             price: "6,90 €",
           },
         ],
@@ -359,11 +353,12 @@ export const drinkCategories = [
         volume: "0,2 l",
         items: [
           {
-            name: "Merlot Rocca Veneto",
+            name: "Weingut am Stein",
+            description: "Spätburgunder",
             price: "7,10 €",
           },
           {
-            name: "Doppio Passo Primitivo Salento",
+            name: "Doppio Passo Primitivo",
             price: "7,10 €",
           },
         ],
@@ -421,12 +416,6 @@ export const drinkCategories = [
             name: "Espresso Martini",
             description:
               "9 Mile Vodka, Espresso, Kahlúa und Zuckersirup",
-            price: "8,50 €",
-          },
-          {
-            name: "Pornstar Martini",
-            description:
-              "9 Mile Vodka, Vanillesirup, Passoã, Limettensaft und Secco",
             price: "8,50 €",
           },
           {
@@ -538,8 +527,7 @@ export const drinkCategories = [
           },
           {
             name: "Goldberg Tonic",
-            description:
-              "Tonic, Hibiskus oder Yuzu",
+            description: "Tonic, Hibiskus oder Yuzu",
           },
           {
             name: "Goldberg Pink Grapefruit",
@@ -633,73 +621,73 @@ export const drinkCategories = [
   },
 
   {
-  id: "whisky",
-  navigationLabel: "Whisky",
-  eyebrow: "Scotch, Bourbon und Irish Whiskey",
-  title: "Whisky & Whiskey",
-  description:
-    "Ausgewählte Scotch Whiskys, Bourbon und Tennessee Whiskeys sowie Irish Whiskeys.",
-  groups: [
-    {
-      title: "Scotch Whisky",
-      volume: "4 cl",
-      items: [
-        {
-          name: "Johnnie Walker Black Label",
-          price: "7,50 €",
-        },
-        {
-          name: "Chivas Regal 12 Years",
-          price: "7,50 €",
-        },
-        {
-          name: "Ballantine’s Finest",
-          price: "5,50 €",
-        },
-        {
-          name: "Glenfiddich 12 Years",
-          price: "8,50 €",
-        },
-      ],
-    },
-    {
-      title: "Bourbon & Tennessee Whiskey",
-      volume: "4 cl",
-      items: [
-        {
-          name: "Jack Daniel’s Old No. 7",
-          price: "6,20 €",
-        },
-        {
-          name: "Jim Beam White Label",
-          price: "5,90 €",
-        },
-        {
-          name: "Maker’s Mark",
-          price: "6,90 €",
-        },
-      ],
-    },
-    {
-      title: "Irish Whiskey",
-      volume: "4 cl",
-      items: [
-        {
-          name: "Jameson Irish Whiskey",
-          price: "5,90 €",
-        },
-        {
-          name: "Bushmills Original",
-          price: "5,90 €",
-        },
-        {
-          name: "Redbreast 12 Years",
-          price: "10,50 €",
-        },
-      ],
-    },
-  ],
-},
+    id: "whisky",
+    navigationLabel: "Whisky",
+    eyebrow: "Scotch, Bourbon und Irish Whiskey",
+    title: "Whisky & Whiskey",
+    description:
+      "Ausgewählte Scotch Whiskys, Bourbon und Tennessee Whiskeys sowie Irish Whiskeys.",
+    groups: [
+      {
+        title: "Scotch Whisky",
+        volume: "4 cl",
+        items: [
+          {
+            name: "Johnnie Walker Black Label",
+            price: "7,50 €",
+          },
+          {
+            name: "Chivas Regal 12 Years",
+            price: "7,50 €",
+          },
+          {
+            name: "Ballantine’s Finest",
+            price: "5,50 €",
+          },
+          {
+            name: "Glenfiddich 12 Years",
+            price: "8,50 €",
+          },
+        ],
+      },
+      {
+        title: "Bourbon & Tennessee Whiskey",
+        volume: "4 cl",
+        items: [
+          {
+            name: "Jack Daniel’s Old No. 7",
+            price: "6,20 €",
+          },
+          {
+            name: "Jim Beam White Label",
+            price: "5,90 €",
+          },
+          {
+            name: "Maker’s Mark",
+            price: "6,90 €",
+          },
+        ],
+      },
+      {
+        title: "Irish Whiskey",
+        volume: "4 cl",
+        items: [
+          {
+            name: "Jameson Irish Whiskey",
+            price: "5,90 €",
+          },
+          {
+            name: "Bushmills Original",
+            price: "5,90 €",
+          },
+          {
+            name: "Redbreast 12 Years",
+            price: "10,50 €",
+          },
+        ],
+      },
+    ],
+  },
 
   {
     id: "heissgetraenke",
@@ -722,8 +710,7 @@ export const drinkCategories = [
           },
           {
             name: "Café Crema",
-            description:
-              "Auch koffeinfrei möglich",
+            description: "Auch koffeinfrei möglich",
             price: "3,50 €",
           },
           {
@@ -769,34 +756,42 @@ export const drinkCategories = [
   },
 
   {
-  id: "milkshakes",
-  navigationLabel: "Milchshakes",
-  eyebrow: "Cremig und süß",
-  title: "Milchshakes",
-  description:
-    "Cremige Milchshakes in verschiedenen Sorten für den süßen Abschluss.",
-  groups: [
-    {
-      title: "Milchshakes",
-      items: [
-        {
-          name: "Classic Vanille",
-          price: "5,40 €",
-        },
-        {
-          name: "Schoko Deluxe",
-          price: "5,40 €",
-        },
-        {
-          name: "Erdbeer Cream",
-          price: "5,40 €",
-        },
-        {
-          name: "Oreo Overload",
-          price: "5,40 €",
-        },
-      ],
-    },
-  ],
-},
+    id: "milkshakes",
+    navigationLabel: "Milchshakes",
+    eyebrow: "Cremig und süß",
+    title: "Milchshakes",
+    description:
+      "Cremige Milchshakes in verschiedenen Sorten für den süßen Abschluss.",
+    groups: [
+      {
+        title: "Milchshakes",
+        items: [
+          {
+            name: "Pistachio Dream",
+            description:
+              "Pistazieneis, Milch, Sahne und weiße Schokosauce",
+            price: "6,90 €",
+          },
+          {
+            name: "Salted-Caramel Crunch",
+            description:
+              "Salted-Caramel-Eis, Milch, Sahne, Keks-Crumble und Caramelsauce",
+            price: "6,90 €",
+          },
+          {
+            name: "Brownie Madness",
+            description:
+              "Brownie-Eis, Milch, Sahne und Schokosauce",
+            price: "6,90 €",
+          },
+          {
+            name: "Mango Passion",
+            description:
+              "Veganes Mangoeis und Kokosmilch",
+            price: "6,90 €",
+          },
+        ],
+      },
+    ],
+  },
 ];

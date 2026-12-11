@@ -86,7 +86,7 @@ const pubFacts = [
   {
     icon: <FiClock />,
     title: "Lange Küchenzeiten",
-    text: "Warme Küche bis 23 Uhr, freitags und samstags sogar bis 2 Uhr nachts.",
+    text: "Warme Küche bis 22 Uhr, freitags und samstags sogar bis 2 Uhr nachts.",
   },
   {
     icon: <FiMusic />,

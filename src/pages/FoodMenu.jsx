@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
-  FiArrowDown,
   FiArrowRight,
   FiCheck,
   FiClock,
@@ -28,13 +27,13 @@ const quickFacts = [
   {
     icon: <FiClock />,
     title: "Warme Küche",
-    text: "Bis 23 Uhr – freitags und samstags sogar bis 2 Uhr nachts.",
+    text: "Freut euch auf frisch zubereitete Gerichte.",
   },
   {
-  icon: <LuLeaf />,
-  title: "Vegane Auswahl",
-  text: "Auch vegane Burger, Schnitzel und Salate stehen auf der Karte.",
-},
+    icon: <LuLeaf />,
+    title: "Vegane Auswahl",
+    text: "Auch vegane Burger und Schnitzel stehen auf der Karte.",
+  },
   {
     icon: <FiStar />,
     title: "Spare-Ribs-Abend",
@@ -52,12 +51,8 @@ const categoryLinks = [
     id: "schnitzel",
   },
   {
-    label: "Club Sandwiches",
+    label: "Sandwiches",
     id: "club-sandwiches",
-  },
-  {
-    label: "Pulled Pork",
-    id: "pulled-pork",
   },
   {
     label: "Salate",
@@ -113,7 +108,8 @@ const sideChoices = [
     name: "Coleslaw",
   },
   {
-    name: "Knoblauchbrot",
+    name: "Loaded Fries",
+    extra: "+ 2,00 €",
   },
 ];
 
@@ -121,38 +117,38 @@ const burgers = [
   {
     name: "Monty’s Burger – Special",
     smallPrice: "–",
-    largePrice: "16,50 €",
+    largePrice: "18,90 €",
     featured: true,
   },
   {
     name: "Hamburger",
-    smallPrice: "10,50 €",
-    largePrice: "13,50 €",
+    smallPrice: "12,90 €",
+    largePrice: "15,90 €",
   },
   {
     name: "Original Cheeseburger",
-    smallPrice: "11,50 €",
-    largePrice: "14,50 €",
-  },
-  {
-    name: "Pulled Pork BBQ Burger",
     smallPrice: "13,90 €",
     largePrice: "16,90 €",
   },
   {
+    name: "Pulled Pork BBQ Burger",
+    smallPrice: "14,90 €",
+    largePrice: "17,90 €",
+  },
+  {
     name: "Crispy Chicken Burger",
-    smallPrice: "12,90 €",
-    largePrice: "15,90 €",
+    smallPrice: "14,90 €",
+    largePrice: "–",
   },
   {
     name: "Chili Cheeseburger",
-    smallPrice: "12,90 €",
-    largePrice: "15,90 €",
+    smallPrice: "14,90 €",
+    largePrice: "17,90 €",
   },
   {
     name: "Veganer Burger",
-    smallPrice: "12,90 €",
-    largePrice: "16,90 €",
+    smallPrice: "14,90 €",
+    largePrice: "–",
     vegan: true,
   },
 ];
@@ -161,18 +157,22 @@ const schnitzel = [
   {
     name: "Schnitzel Wiener Art",
     price: "14,90 €",
+    description: "Goldbraun paniertes Schweineschnitzel.",
   },
   {
     name: "Schnitzel Barbecue Style",
-    price: "16,90 €",
+    price: "17,90 €",
+    description: "Würzige BBQ-Sauce und Pulled Pork.",
   },
   {
     name: "Schnitzel Western Style",
     price: "16,90 €",
+    description: "Bacon, Zwiebeln und mit Cheddar überbacken.",
   },
   {
     name: "Schnitzel Pilzrahm",
-    price: "16,90 €",
+    price: "15,90 €",
+    description: "Champignon-Rahmsauce und Petersilie.",
   },
   {
     name: "Veganes Schnitzel",
@@ -181,19 +181,10 @@ const schnitzel = [
   },
   {
     name: "Pub-Trio Platte",
-    price: "24,90 €",
+    price: "24,50 €",
     description:
-      "Drei Schnitzel: Barbecue Style, Western Style und Pilzrahm, serviert mit Pommes.",
+      "Drei Schnitzel: Jäger, Western und BBQ.",
     featured: true,
-  },
-];
-
-const pulledPork = [
-  {
-    name: "Pulled Pork",
-    price: "16,90 €",
-    description:
-      "Zartes Pulled Pork, frisch zubereitet und serviert.",
   },
 ];
 
@@ -203,32 +194,27 @@ const pubSnacks = [
     price: "6,90 €",
   },
   {
-    name: "Loaded Nachos",
+    name: "Überbackene Nachos",
     price: "5,90 €",
   },
   {
-    name: "Chicken Stripes",
+    name: "Chicken Tenders",
     price: "6,90 €",
-  },
-  {
-    name: "Aufstrich mit Brot",
-    price: "8,90 €",
   },
 ];
 
 const salads = [
   {
-    name: "Crispy Chicken Salad",
-    price: "13,90 €",
+    name: "Caesar Salad",
+    price: "14,90 €",
+    description:
+      "Romanasalat, Kirschtomaten, Croutons, Parmesan, Bacon, Hähnchenbrust und Caesar-Dressing.",
   },
   {
     name: "Brotsalat",
-    price: "9,90 €",
-  },
-  {
-    name: "Veganer Salat",
-    price: "9,90 €",
-    vegan: true,
+    price: "13,90 €",
+    description:
+      "Romanasalat, Kirschtomaten, Gurken, Feta, frischer Basilikum und knusprig gebratene Brotwürfel.",
   },
 ];
 
@@ -236,18 +222,24 @@ const loadedFries = [
   {
     name: "Chili Cheese Fries",
     price: "5,90 €",
+    description:
+      "Cremige Cheddar-Käsesauce und Jalapeños.",
   },
   {
     name: "Cheese Fries",
     price: "5,90 €",
+    description: "Cremige Cheddar-Käsesauce.",
   },
   {
     name: "Street Fries",
     price: "5,90 €",
+    description:
+      "Guacamole, Sour Cream und Tomaten.",
   },
   {
     name: "Trüffel Parmesan Fries",
     price: "5,90 €",
+    description: "Trüffelmayo und Parmesan.",
   },
 ];
 
@@ -280,25 +272,26 @@ const extraSides = [
     name: "Coleslaw",
     price: "4,00 €",
   },
-  {
-    name: "Knoblauchbrot",
-    price: "4,00 €",
-  },
 ];
 
 const clubSandwiches = [
   {
-    name: "Classic Club",
-    price: "12,90 €",
+    name: "Chicken Caesar",
+    price: "14,90 €",
+    description:
+      "Brioche Bun, Chicken, Tomate, rote Zwiebeln, Salat, Bacon und Caesar-Dressing.",
   },
   {
-    name: "BBQ Chicken Club",
-    price: "13,90 €",
+    name: "Pastrami",
+    price: "16,90 €",
+    description:
+      "Brioche Bun, Pastrami, Senfsauce und Essiggurke.",
   },
   {
-    name: "Veggie Club",
+    name: "Don Vito",
     price: "12,90 €",
-    vegan: true,
+    description:
+      "Büffelmozzarella, Rucola, Tomate, rote Zwiebeln und Pesto.",
   },
 ];
 
@@ -419,7 +412,7 @@ function DishList({ items }) {
           ]
             .filter(Boolean)
             .join(" ")}
-          key={item.name}
+          key={`${item.name}-${item.description || ""}`}
         >
           <div className="menu-dish__top">
             <div className="menu-dish__name">
@@ -427,10 +420,10 @@ function DishList({ items }) {
 
               {item.vegan && (
                 <LuLeaf
-  className="menu-dish__leaf"
-  aria-label="Veganes Gericht"
-  title="Vegan"
-/>
+                  className="menu-dish__leaf"
+                  aria-label="Veganes Gericht"
+                  title="Vegan"
+                />
               )}
             </div>
 
@@ -459,7 +452,7 @@ function BurgerList() {
       <div className="menu-burger-list__heading">
         <span>Gericht</span>
         <strong>180 g</strong>
-        <strong>380 g</strong>
+        <strong>360 g</strong>
       </div>
 
       {burgers.map((burger) => (
@@ -479,10 +472,10 @@ function BurgerList() {
 
             {burger.vegan && (
               <LuLeaf
-  className="menu-dish__leaf"
-  aria-label="Veganer Burger"
-  title="Vegan"
-/>
+                className="menu-dish__leaf"
+                aria-label="Veganer Burger"
+                title="Vegan"
+              />
             )}
           </div>
 
@@ -579,15 +572,6 @@ function FoodMenu() {
   const [activeCategory, setActiveCategory] =
     useState("burger");
 
-  const scrollToMenu = () => {
-    document
-      .getElementById("menu-start")
-      ?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-  };
-
   return (
     <main className="menu-page">
       {/* HERO */}
@@ -600,7 +584,6 @@ function FoodMenu() {
 
         <div className="menu-hero__container">
           <div className="menu-hero__content menu-load-animation menu-load-animation--left">
-           
 
             <h1>
               Unsere
@@ -614,21 +597,19 @@ function FoodMenu() {
 
             <p className="menu-hero__text">
               Von saftigen Burgern und Schnitzeln
-              bis zu Loaded Fries, Club Sandwiches
+              bis zu Loaded Fries, Sandwiches
               und süßen Klassikern: Bei Monty&apos;s
               findet jeder etwas für einen guten Abend.
             </p>
-
 
             <div className="menu-hero__facts">
               <div>
                 <FiClock />
 
                 <span>
-                  Warme Küche bis 23 Uhr
+                  Frisch zubereitete Pub-Küche
                   <small>
-                    Freitags und samstags bis 2 Uhr
-                    nachts
+                    Mit guten Zutaten und viel Sorgfalt
                   </small>
                 </span>
               </div>
@@ -647,18 +628,17 @@ function FoodMenu() {
           </div>
 
           <div className="menu-hero__visual menu-load-animation menu-load-animation--right">
-  <figure className="menu-hero__image menu-hero__image--main">
-    <img
-      src={burgerImage}
-      alt="Burger bei Monty's Pub & Kitchen"
-    />
+            <figure className="menu-hero__image menu-hero__image--main">
+              <img
+                src={burgerImage}
+                alt="Burger bei Monty's Pub & Kitchen"
+              />
 
-    <figcaption>
-      <strong>Frisch für euch</strong>
-    </figcaption>
-  </figure>
-
-</div>
+              <figcaption>
+                <strong>Frisch für euch</strong>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -687,315 +667,302 @@ function FoodMenu() {
 
       {/* KATEGORIE-TABS */}
 
-<nav
-  className="menu-category-nav"
-  aria-label="Kategorien der Speisekarte"
->
-  <div
-    className="menu-category-nav__inner"
-    role="tablist"
-  >
-    {categoryLinks.map((category) => {
-      const isActive =
-        activeCategory === category.id;
-
-      return (
-        <button
-          type="button"
-          role="tab"
-          id={`menu-tab-${category.id}`}
-          aria-selected={isActive}
-          aria-controls="menu-tab-panel"
-          className={
-            isActive
-              ? "menu-category-tab is-active"
-              : "menu-category-tab"
-          }
-          onClick={() => setActiveCategory(category.id)}
-          key={category.id}
-        >
-          {category.label}
-        </button>
-      );
-    })}
-  </div>
-</nav>
-
-{/* AKTIVE KATEGORIE */}
-
-<section
-  className="menu-tabs-section"
-  id="menu-start"
->
-  <div className="menu-section-container">
-    <div
-      id="menu-tab-panel"
-      className="menu-tab-panel"
-      role="tabpanel"
-      aria-labelledby={`menu-tab-${activeCategory}`}
-    >
-      <div
-        className="menu-tab-panel__content"
-        key={activeCategory}
+      <nav
+        className="menu-category-nav"
+        aria-label="Kategorien der Speisekarte"
       >
-        {/* BURGER */}
+        <div
+          className="menu-category-nav__inner"
+          role="tablist"
+        >
+          {categoryLinks.map((category) => {
+            const isActive =
+              activeCategory === category.id;
 
-        {activeCategory === "burger" && (
-          <div className="menu-tab-layout menu-tab-layout--with-sides menu-tab-layout--natural-height">
-            <MenuCard
-              title="Burger"
-              eyebrow="Wählt eure Größe"
-              note="Beilage inklusive"
-              icon={<FiStar />}
-              className="menu-card--burger"
-            >
-              <BurgerList />
-
-              <div className="menu-card__bottom-note">
-                <FiCheck />
-
-                <p>
-                  Zu jedem Burger könnt ihr eine
-                  Beilage aus unserer Auswahl wählen.
-                </p>
-              </div>
-            </MenuCard>
-
-            <SideChoiceCard />
-          </div>
-        )}
-
-        {/* SCHNITZEL */}
-
-        {activeCategory === "schnitzel" && (
-  <div className="menu-tab-layout menu-tab-layout--with-sides menu-tab-layout--natural-height">
-    <MenuCard
-      title="Schnitzel"
-      eyebrow="Frisch zubereitet"
-      note="Beilage inklusive"
-      icon={<LuChefHat />}
-    >
-      <DishList items={schnitzel} />
-    </MenuCard>
-
-    <SideChoiceCard />
-  </div>
-)}
-
-        {/* PULLED PORK */}
-
-        {activeCategory === "pulled-pork" && (
-  <div className="menu-tab-layout menu-tab-layout--with-sides menu-tab-layout--natural-height">
-    <MenuCard
-      title="Pulled Pork"
-      eyebrow="Pub-Klassiker"
-      note="Beilage inklusive"
-      icon={<FiStar />}
-    >
-      <DishList items={pulledPork} />
-
-      <div className="menu-card__bottom-note">
-        <FiCheck />
-        <p>
-          Zu jedem Pulled Pork könnt ihr eine
-          Beilage aus unserer Auswahl wählen.
-        </p>
-      </div>
-    </MenuCard>
-
-    <SideChoiceCard />
-  </div>
-)}
-
-        {/* PUB SNACKS */}
-
-        {activeCategory === "pub-snacks" && (
-          <div className="menu-tab-single">
-            <MenuCard
-              title="Pub Snacks"
-              eyebrow="Für den kleinen Hunger"
-              icon={<FiStar />}
-            >
-              <DishList items={pubSnacks} />
-            </MenuCard>
-          </div>
-        )}
-
-        {/* SALATE */}
-
-        {activeCategory === "salate" && (
-          <div className="menu-tab-single">
-            <MenuCard
-              title="Salate"
-              eyebrow="Frisch und knackig"
-              icon={<LuLeaf />}
-              className="menu-card--green"
-            >
-              <DishList items={salads} />
-            </MenuCard>
-          </div>
-        )}
-
-        {/* LOADED FRIES */}
-
-        {activeCategory === "loaded-fries" && (
-          <div className="menu-tab-single">
-            <MenuCard
-              title="Loaded Fries"
-              eyebrow="Knusprig und herzhaft"
-              icon={<FiStar />}
-            >
-              <DishList items={loadedFries} />
-            </MenuCard>
-          </div>
-        )}
-
-        {/* EXTRA BEILAGEN */}
-
-        {activeCategory === "extra-beilagen" && (
-          <div className="menu-tab-single">
-            <MenuCard
-              title="Extra Beilagen"
-              eyebrow="Darf es noch etwas dazu sein?"
-              icon={<FiCheck />}
-              className="menu-card--green"
-            >
-              <DishList items={extraSides} />
-            </MenuCard>
-          </div>
-        )}
-
-        {/* CLUB SANDWICHES */}
-
-        {activeCategory === "club-sandwiches" && (
-  <div className="menu-tab-layout menu-tab-layout--with-sides menu-tab-layout--natural-height">
-    <MenuCard
-      title="Club Sandwiches"
-      eyebrow="Knusprig, frisch und ordentlich belegt"
-      note="Wähle deine Beilage"
-      icon={<FiStar />}
-      className="menu-card--clubs"
-    >
-      <DishList items={clubSandwiches} />
-
-      <div className="menu-card__bottom-note">
-        <FiCheck />
-
-        <p>
-          Zu jedem Club Sandwich könnt ihr eine
-          Beilage aus unserer Auswahl wählen.
-        </p>
-      </div>
-    </MenuCard>
-
-    <SideChoiceCard />
-  </div>
-)}
-
-        {/* SPARE RIBS */}
-
-        {activeCategory === "spare-ribs" && (
-  <div className="menu-ribs-wrapper">
-    <article className="menu-ribs">
-      <div className="menu-ribs__image">
-        <img
-          src={ribsImage}
-          alt="Spare Ribs bei Monty's"
-        />
-      </div>
-
-      <div className="menu-ribs__content">
-        <p className="menu-eyebrow">
-          Jeden 1. und 3. Donnerstag im Monat
-        </p>
-
-        <h2>Spare-Ribs-Abend</h2>
-
-        <p>
-          Freut euch auf saftige Spare Ribs,
-          frisch zubereitet und in gemütlicher
-          Pub-Atmosphäre serviert.
-        </p>
-
-        <div className="menu-ribs__bottom">
-          <strong>16,90 €</strong>
-
-          <Link
-            to="/reservierung"
-            className="menu-text-link"
-          >
-            Tisch reservieren
-            <FiArrowRight />
-          </Link>
+            return (
+              <button
+                type="button"
+                role="tab"
+                id={`menu-tab-${category.id}`}
+                aria-selected={isActive}
+                aria-controls="menu-tab-panel"
+                className={
+                  isActive
+                    ? "menu-category-tab is-active"
+                    : "menu-category-tab"
+                }
+                onClick={() => setActiveCategory(category.id)}
+                key={category.id}
+              >
+                {category.label}
+              </button>
+            );
+          })}
         </div>
-      </div>
-    </article>
+      </nav>
 
-    <SideChoiceCard />
-  </div>
-)}
+      {/* AKTIVE KATEGORIE */}
 
-        {/* KINDER */}
-
-        {activeCategory === "kinder" && (
-  <div className="menu-tab-single">
-    <MenuCard
-      title="Kindergerichte"
-      eyebrow="Für unsere kleinen Gäste"
-      icon={<FiStar />}
-      className="menu-card--green"
-    >
-      <DishList items={kidsMenu} />
-
-      <div className="menu-card__bottom-note">
-        <FiCheck />
-
-        <p>
-          Informationen zu Allergenen erhaltet ihr
-          jederzeit bei unserem Team.
-        </p>
-      </div>
-    </MenuCard>
-  </div>
-)}
-
-        {/* DESSERTS */}
-
-        {activeCategory === "desserts" && (
-          <div className="menu-tab-single">
-            <MenuCard
-              title="Desserts"
-              eyebrow="Für den süßen Abschluss"
-              icon={<FiStar />}
+      <section
+        className="menu-tabs-section"
+        id="menu-start"
+      >
+        <div className="menu-section-container">
+          <div
+            id="menu-tab-panel"
+            className="menu-tab-panel"
+            role="tabpanel"
+            aria-labelledby={`menu-tab-${activeCategory}`}
+          >
+            <div
+              className="menu-tab-panel__content"
+              key={activeCategory}
             >
-              <DishList items={desserts} />
-            </MenuCard>
+              {/* BURGER */}
+
+              {activeCategory === "burger" && (
+                <div className="menu-tab-layout menu-tab-layout--with-sides menu-tab-layout--natural-height">
+                  <MenuCard
+                    title="Burger"
+                    eyebrow="Wählt eure Größe"
+                    note="Beilage inklusive"
+                    icon={<FiStar />}
+                    className="menu-card--burger"
+                  >
+                    <BurgerList />
+
+                    <div className="menu-card__bottom-note">
+                      <FiCheck />
+
+                      <p>
+                        Zu jedem Burger könnt ihr eine
+                        Beilage aus unserer Auswahl wählen.
+                      </p>
+                    </div>
+                  </MenuCard>
+
+                  <SideChoiceCard />
+                </div>
+              )}
+
+              {/* SCHNITZEL */}
+
+              {activeCategory === "schnitzel" && (
+                <div className="menu-tab-layout menu-tab-layout--with-sides menu-tab-layout--natural-height">
+                  <MenuCard
+                    title="Schnitzel"
+                    eyebrow="Frisch zubereitet"
+                    note="Beilage inklusive"
+                    icon={<LuChefHat />}
+                  >
+                    <DishList items={schnitzel} />
+                  </MenuCard>
+
+                  <SideChoiceCard />
+                </div>
+              )}
+
+              {/* SANDWICHES */}
+
+              {activeCategory === "club-sandwiches" && (
+                <div className="menu-tab-layout menu-tab-layout--with-sides menu-tab-layout--natural-height">
+                  <MenuCard
+                    title="Sandwiches"
+                    eyebrow="Knusprig, frisch und ordentlich belegt"
+                    note="Beilage inklusive"
+                    icon={<FiStar />}
+                    className="menu-card--clubs"
+                  >
+                    <DishList items={clubSandwiches} />
+
+                    <div className="menu-card__bottom-note">
+                      <FiCheck />
+
+                      <p>
+                        Zu jedem Sandwich könnt ihr eine
+                        Beilage aus unserer Auswahl wählen.
+                      </p>
+                    </div>
+                  </MenuCard>
+
+                  <SideChoiceCard />
+                </div>
+              )}
+
+              {/* PUB SNACKS */}
+
+              {activeCategory === "pub-snacks" && (
+                <div className="menu-tab-single">
+                  <MenuCard
+                    title="Pub Snacks"
+                    eyebrow="Für den kleinen Hunger"
+                    icon={<FiStar />}
+                  >
+                    <DishList items={pubSnacks} />
+                  </MenuCard>
+                </div>
+              )}
+
+              {/* SALATE */}
+
+              {activeCategory === "salate" && (
+                <div className="menu-tab-single">
+                  <MenuCard
+                    title="Salate"
+                    eyebrow="Frisch und knackig"
+                    icon={<LuLeaf />}
+                    className="menu-card--green"
+                  >
+                    <DishList items={salads} />
+                  </MenuCard>
+                </div>
+              )}
+
+              {/* LOADED FRIES */}
+
+              {activeCategory === "loaded-fries" && (
+                <div className="menu-tab-single">
+                  <MenuCard
+                    title="Loaded Fries"
+                    eyebrow="Knusprig und herzhaft"
+                    icon={<FiStar />}
+                  >
+                    <DishList items={loadedFries} />
+
+                    <div className="menu-card__bottom-note">
+                      <FiCheck />
+
+                      <p>
+                        Mit Süßkartoffel Fries für
+                        1,00 € Aufpreis. Upgrade eurer
+                        Beilage auf Loaded Fries für
+                        2,00 € Aufpreis.
+                      </p>
+                    </div>
+                  </MenuCard>
+                </div>
+              )}
+
+              {/* EXTRA BEILAGEN */}
+
+              {activeCategory === "extra-beilagen" && (
+                <div className="menu-tab-single">
+                  <MenuCard
+                    title="Extra Beilagen"
+                    eyebrow="Darf es noch etwas dazu sein?"
+                    icon={<FiCheck />}
+                    className="menu-card--green"
+                  >
+                    <DishList items={extraSides} />
+                  </MenuCard>
+                </div>
+              )}
+
+              {/* SPARE RIBS */}
+
+              {activeCategory === "spare-ribs" && (
+                <div className="menu-ribs-wrapper">
+                  <article className="menu-ribs">
+                    <div className="menu-ribs__image">
+                      <img
+                        src={ribsImage}
+                        alt="Spare Ribs bei Monty's"
+                      />
+                    </div>
+
+                    <div className="menu-ribs__content">
+                      <p className="menu-eyebrow">
+                        Jeden 1. und 3. Donnerstag im Monat
+                      </p>
+
+                      <h2>Spare-Ribs-Abend</h2>
+
+                      <p>
+                        Freut euch auf saftige Spare Ribs
+                        mit ordentlich BBQ-Geschmack.
+                        Ärmel hoch und Finger schmutzig
+                        machen!
+                      </p>
+
+                      <div className="menu-ribs__bottom">
+                        <strong>16,90 €</strong>
+
+                        <Link
+                          to="/reservierung"
+                          className="menu-text-link"
+                        >
+                          Tisch reservieren
+                          <FiArrowRight />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+
+                  <SideChoiceCard />
+                </div>
+              )}
+
+              {/* KINDER */}
+
+              {activeCategory === "kinder" && (
+                <div className="menu-tab-single">
+                  <MenuCard
+                    title="Kindergerichte"
+                    eyebrow="Für unsere kleinen Gäste"
+                    icon={<FiStar />}
+                    className="menu-card--green"
+                  >
+                    <DishList items={kidsMenu} />
+
+                    <div className="menu-card__bottom-note">
+                      <FiCheck />
+
+                      <p>
+                        Informationen zu Allergenen erhaltet ihr
+                        jederzeit bei unserem Team.
+                      </p>
+                    </div>
+                  </MenuCard>
+                </div>
+              )}
+
+              {/* DESSERTS */}
+
+              {activeCategory === "desserts" && (
+                <div className="menu-tab-single">
+                  <MenuCard
+                    title="Desserts"
+                    eyebrow="Für den süßen Abschluss"
+                    icon={<FiStar />}
+                  >
+                    <DishList items={desserts} />
+                  </MenuCard>
+                </div>
+              )}
+            </div>
           </div>
-        )}
-      </div>
-    </div>
 
-    <div className="menu-tabs-reservation">
-  <div className="menu-tabs-reservation__text">
-    <p className="menu-eyebrow">
-      Schon einen Favoriten gefunden?
-    </p>
+          <div className="menu-tabs-reservation">
+            <div className="menu-tabs-reservation__text">
+              <p className="menu-eyebrow">
+                Schon einen Favoriten gefunden?
+              </p>
 
-    <h2>
-      Dann reserviert euch einen Tisch.
-    </h2>
-  </div>
+              <h2>
+                Dann reserviert euch einen Tisch.
+              </h2>
+            </div>
 
-  <Link
-    to="/reservierung"
-    className="menu-tabs-reservation__button"
-  >
-    Tisch reservieren
-    <FiArrowRight />
-  </Link>
-</div>
-  </div>
-</section>
+            <Link
+              to="/reservierung"
+              className="menu-tabs-reservation__button"
+            >
+              Tisch reservieren
+              <FiArrowRight />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* HINWEISE */}
 

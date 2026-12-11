@@ -66,7 +66,7 @@ const events = [
   {
     number: "02",
     icon: <LuChefHat />,
-    kicker: "Jeden zweiten Donnerstag",
+   kicker: "Jeden 1. und 3. Donnerstag im Monat",
     title: "Spare-Ribs-Abend",
     text: "Freut euch auf saftige Spare Ribs, frisch zubereitet und in gemütlicher Pub-Atmosphäre serviert.",
   },
@@ -220,17 +220,18 @@ function Home() {
           </div>
 
           <p className="opening-popup__eyebrow">
-            Es ist bald so weit
-          </p>
+  Eröffnung im Frühjahr 2027
+</p>
 
-          <h2 id="opening-popup-title">
-            Monty&apos;s öffnet seine Türen!
-          </h2>
+<h2 id="opening-popup-title">
+  Monty&apos;s öffnet seine Türen!
+</h2>
 
-          <p className="opening-popup__text">
-            Freut euch auf frisch zubereitete Küche, kalte Getränke
-            und gemütliche Abende mitten in Bayreuth.
-          </p>
+<p className="opening-popup__text">
+  Im Frühjahr 2027 öffnen wir unsere Türen für euch.
+  Freut euch auf frisch zubereitete Küche, kalte Getränke
+  und gemütliche Abende mitten in Bayreuth.
+</p>
 
           <div className="opening-popup__location">
             <FiMapPin />
@@ -425,7 +426,7 @@ function Home() {
 
   <li>
     <span>04</span>
-    <strong>Spare Ribs jeden zweiten Donnerstag</strong>
+    <strong>Spare Ribs jeden 1. und 3. Donnerstag im Monat</strong>
   </li>
 </Reveal>
 
@@ -444,7 +445,7 @@ function Home() {
     </strong>
 
     <p>
-      Bei uns bekommt ihr bis 23 Uhr und freitags sowie samstags sogar bis 2 Uhr nachts noch warmes Essen.
+      Bei uns bekommt ihr bis 22 Uhr und freitags sowie samstags sogar bis 2 Uhr nachts noch warmes Essen.
     </p>
   </div>
 </Reveal>
